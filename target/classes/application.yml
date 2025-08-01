@@ -1,0 +1,58 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  # 允许Bean定义覆盖
+  main:
+    allow-bean-definition-overriding: true
+    
+  # 数据源配置
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://47.94.226.221:3306/audiovisual_db?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+    username: xiaoz
+    password: Admin@123
+    hikari:
+      pool-name: HikariCP
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.ruoyi.audiovisual.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置
+logging:
+  level:
+    root: info
+    com.ruoyi.audiovisual: debug
+  file:
+    name: logs/audiovisual-system.log
+
+# 设备连接配置
+device:
+  connection:
+    max-retry: 3
+    connect-timeout: 3000
+    read-timeout: 1000
+
+# 定时任务配置
+scheduled:
+  device-status-sync: 0 0/5 * * * ?  # 每5分钟同步一次设备状态

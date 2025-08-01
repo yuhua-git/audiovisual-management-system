@@ -1,0 +1,23 @@
+2025-08-01 13:22:12.441  INFO 55049 --- [main] c.r.audiovisual.AudiovisualApplication   : Starting AudiovisualApplication using Java 11.0.18 on Yuhuas-MacBook-Pro.local with PID 55049 (/Users/yuhua/代码/audiovisual-management-system/target/classes started by yuhua in /Users/yuhua/代码/audiovisual-management-system)
+2025-08-01 13:22:12.448 DEBUG 55049 --- [main] c.r.audiovisual.AudiovisualApplication   : Running with Spring Boot v2.7.18, Spring v5.3.31
+2025-08-01 13:22:12.449  INFO 55049 --- [main] c.r.audiovisual.AudiovisualApplication   : No active profile set, falling back to 1 default profile: "default"
+2025-08-01 13:22:13.751  INFO 55049 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.shiro.spring.boot.autoconfigure.ShiroBeanAutoConfiguration' of type [org.apache.shiro.spring.boot.autoconfigure.ShiroBeanAutoConfiguration$$EnhancerBySpringCGLIB$$80fbe301] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-01 13:22:13.799  INFO 55049 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'shiroConfig' of type [com.ruoyi.audiovisual.config.ShiroConfig$$EnhancerBySpringCGLIB$$e7fba274] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-01 13:22:13.923  INFO 55049 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'customRealm' of type [com.ruoyi.audiovisual.config.CustomRealm] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-01 13:22:13.931  INFO 55049 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'securityManager' of type [org.apache.shiro.web.mgt.DefaultWebSecurityManager] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-01 13:22:13.944  INFO 55049 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'eventBus' of type [org.apache.shiro.event.support.DefaultEventBus] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-01 13:22:14.161  INFO 55049 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-08-01 13:22:14.170  INFO 55049 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-08-01 13:22:14.170  INFO 55049 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-08-01 13:22:14.244  INFO 55049 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-08-01 13:22:14.244  INFO 55049 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1736 ms
+2025-08-01 13:22:15.563  INFO 55049 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2025-08-01 13:22:15.620  INFO 55049 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2025-08-01 13:22:15.641  INFO 55049 --- [main] c.r.audiovisual.AudiovisualApplication   : Started AudiovisualApplication in 3.717 seconds (JVM running for 4.63)
+2025-08-01 13:22:16.209  INFO 55049 --- [RMI TCP Connection(4)-127.0.0.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-01 13:22:16.210  INFO 55049 --- [RMI TCP Connection(4)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-08-01 13:22:16.208  INFO 55049 --- [RMI TCP Connection(3)-127.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariCP - Starting...
+2025-08-01 13:22:16.213  INFO 55049 --- [RMI TCP Connection(4)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-08-01 13:22:25.382  INFO 55049 --- [RMI TCP Connection(3)-127.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariCP - Start completed.
+2025-08-01 13:46:20.220  INFO 55049 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariCP - Shutdown initiated...
+2025-08-01 13:46:20.316  INFO 55049 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariCP - Shutdown completed.

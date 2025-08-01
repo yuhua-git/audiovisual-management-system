@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.audiovisual.mapper.AvDeviceMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.audiovisual.domain.AvDevice">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="device_name" property="deviceName" jdbcType="VARCHAR"/>
+        <result column="device_code" property="deviceCode" jdbcType="VARCHAR"/>
+        <result column="station_id" property="stationId" jdbcType="BIGINT"/>
+        <result column="station_name" property="stationName" jdbcType="VARCHAR"/>
+        <result column="device_type" property="deviceType" jdbcType="VARCHAR"/>
+        <result column="ip_address" property="ipAddress" jdbcType="VARCHAR"/>
+        <result column="port" property="port" jdbcType="INTEGER"/>
+        <result column="username" property="username" jdbcType="VARCHAR"/>
+        <result column="password" property="password" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="selectDeviceVo">
+        select id, device_name, device_code, station_id, station_name, device_type, 
+               ip_address, port, username, password, status, description, create_time, update_time
+        from av_device
+    </sql>
+
+    <select id="selectDeviceList" resultMap="BaseResultMap">
+        <include refid="selectDeviceVo"/>
+        <where>
+            <if test="stationId != null">
+                and station_id = #{stationId}
+            </if>
+            <if test="deviceName != null and deviceName != ''">
+                and device_name like concat('%', #{deviceName}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+        limit #{start}, #{pageSize}
+    </select>
+
+    <select id="countDevice" resultType="long">
+        select count(*) from av_device
+        <where>
+            <if test="stationId != null">
+                and station_id = #{stationId}
+            </if>
+            <if test="deviceName != null and deviceName != ''">
+                and device_name like concat('%', #{deviceName}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDeviceById" resultMap="BaseResultMap">
+        <include refid="selectDeviceVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDevice" parameterType="com.ruoyi.audiovisual.domain.AvDevice" useGeneratedKeys="true" keyProperty="id">
+        insert into av_device
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deviceName != null and deviceName != ''">device_name,</if>
+            <if test="deviceCode != null and deviceCode != ''">device_code,</if>
+            <if test="stationId != null">station_id,</if>
+            <if test="stationName != null and stationName != ''">station_name,</if>
+            <if test="deviceType != null and deviceType != ''">device_type,</if>
+            <if test="ipAddress != null and ipAddress != ''">ip_address,</if>
+            <if test="port != null">port,</if>
+            <if test="username != null and username != ''">username,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="status != null">status,</if>
+            <if test="description != null">description,</if>
+            create_time,
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deviceName != null and deviceName != ''">#{deviceName},</if>
+            <if test="deviceCode != null and deviceCode != ''">#{deviceCode},</if>
+            <if test="stationId != null">#{stationId},</if>
+            <if test="stationName != null and stationName != ''">#{stationName},</if>
+            <if test="deviceType != null and deviceType != ''">#{deviceType},</if>
+            <if test="ipAddress != null and ipAddress != ''">#{ipAddress},</if>
+            <if test="port != null">#{port},</if>
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="status != null">#{status},</if>
+            <if test="description != null">#{description},</if>
+            now(),
+        </trim>
+    </insert>
+
+    <update id="updateDevice" parameterType="com.ruoyi.audiovisual.domain.AvDevice">
+        update av_device
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deviceName != null and deviceName != ''">device_name = #{deviceName},</if>
+            <if test="deviceCode != null and deviceCode != ''">device_code = #{deviceCode},</if>
+            <if test="stationId != null">station_id = #{stationId},</if>
+            <if test="stationName != null and stationName != ''">station_name = #{stationName},</if>
+            <if test="deviceType != null and deviceType != ''">device_type = #{deviceType},</if>
+            <if test="ipAddress != null and ipAddress != ''">ip_address = #{ipAddress},</if>
+            <if test="port != null">port = #{port},</if>
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="description != null">description = #{description},</if>
+            update_time = now(),
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDeviceById">
+        delete from av_device where id = #{id}
+    </delete>
+
+    <select id="selectDevicesByStationId" resultMap="BaseResultMap">
+        <include refid="selectDeviceVo"/>
+        where station_id = #{stationId}
+        order by create_time desc
+    </select>
+
+    <update id="updateDeviceStatus">
+        update av_device set status = #{status}, update_time = now() where id = #{id}
+    </update>
+
+    <select id="checkDeviceCodeExists" resultType="int">
+        select count(*) from av_device 
+        where device_code = #{deviceCode}
+        <if test="excludeId != null">
+            and id != #{excludeId}
+        </if>
+    </select>
+
+</mapper>

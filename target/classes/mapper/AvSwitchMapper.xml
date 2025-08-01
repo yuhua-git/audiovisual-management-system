@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.audiovisual.mapper.AvSwitchMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.audiovisual.domain.AvSwitch">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="switch_name" property="switchName" jdbcType="VARCHAR"/>
+        <result column="device_id" property="deviceId" jdbcType="BIGINT"/>
+        <result column="device_name" property="deviceName" jdbcType="VARCHAR"/>
+        <result column="switch_code" property="switchCode" jdbcType="VARCHAR"/>
+        <result column="control_cmd_on" property="controlCmdOn" jdbcType="VARCHAR"/>
+        <result column="control_cmd_off" property="controlCmdOff" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="selectSwitchVo">
+        select id, switch_name, device_id, device_name, switch_code, 
+               control_cmd_on, control_cmd_off, status, description
+        from av_switch
+    </sql>
+
+    <select id="selectSwitchList" resultMap="BaseResultMap">
+        <include refid="selectSwitchVo"/>
+        <where>
+            <if test="deviceId != null">
+                and device_id = #{deviceId}
+            </if>
+            <if test="switchName != null and switchName != ''">
+                and switch_name like concat('%', #{switchName}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by id desc
+        limit #{start}, #{pageSize}
+    </select>
+
+    <select id="countSwitch" resultType="long">
+        select count(*) from av_switch
+        <where>
+            <if test="deviceId != null">
+                and device_id = #{deviceId}
+            </if>
+            <if test="switchName != null and switchName != ''">
+                and switch_name like concat('%', #{switchName}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSwitchById" resultMap="BaseResultMap">
+        <include refid="selectSwitchVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSwitch" parameterType="com.ruoyi.audiovisual.domain.AvSwitch" useGeneratedKeys="true" keyProperty="id">
+        insert into av_switch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">switch_name,</if>
+            <if test="deviceId != null">device_id,</if>
+            <if test="deviceName != null and deviceName != ''">device_name,</if>
+            <if test="switchCode != null and switchCode != ''">switch_code,</if>
+            <if test="controlCmdOn != null and controlCmdOn != ''">control_cmd_on,</if>
+            <if test="controlCmdOff != null and controlCmdOff != ''">control_cmd_off,</if>
+            <if test="status != null">status,</if>
+            <if test="description != null">description,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">#{switchName},</if>
+            <if test="deviceId != null">#{deviceId},</if>
+            <if test="deviceName != null and deviceName != ''">#{deviceName},</if>
+            <if test="switchCode != null and switchCode != ''">#{switchCode},</if>
+            <if test="controlCmdOn != null and controlCmdOn != ''">#{controlCmdOn},</if>
+            <if test="controlCmdOff != null and controlCmdOff != ''">#{controlCmdOff},</if>
+            <if test="status != null">#{status},</if>
+            <if test="description != null">#{description},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSwitch" parameterType="com.ruoyi.audiovisual.domain.AvSwitch">
+        update av_switch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">switch_name = #{switchName},</if>
+            <if test="deviceId != null">device_id = #{deviceId},</if>
+            <if test="deviceName != null and deviceName != ''">device_name = #{deviceName},</if>
+            <if test="switchCode != null and switchCode != ''">switch_code = #{switchCode},</if>
+            <if test="controlCmdOn != null and controlCmdOn != ''">control_cmd_on = #{controlCmdOn},</if>
+            <if test="controlCmdOff != null and controlCmdOff != ''">control_cmd_off = #{controlCmdOff},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="description != null">description = #{description},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSwitchById">
+        delete from av_switch where id = #{id}
+    </delete>
+
+    <select id="selectSwitchesByDeviceId" resultMap="BaseResultMap">
+        <include refid="selectSwitchVo"/>
+        where device_id = #{deviceId}
+        order by id desc
+    </select>
+
+    <update id="updateSwitchStatus">
+        update av_switch set status = #{status} where id = #{id}
+    </update>
+
+    <update id="batchUpdateSwitchStatus">
+        update av_switch set status = #{status} 
+        where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="checkSwitchNameExists" resultType="int">
+        select count(*) from av_switch 
+        where switch_name = #{switchName} and device_id = #{deviceId}
+        <if test="excludeId != null">
+            and id != #{excludeId}
+        </if>
+    </select>
+
+</mapper>
